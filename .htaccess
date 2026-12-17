@@ -1,15 +1,4 @@
-Options -Indexes
-<IfModule mod_headers.c>
-    Header always set X-Content-Type-Options "nosniff"
-    Header always set X-Frame-Options "DENY"
-    Header always set Referrer-Policy "same-origin"
-    <FilesMatch "\.(html|js|css)$">
-        Header set Cache-Control "no-cache"
-    </FilesMatch>
-    <FilesMatch "\.html$">
-        Header set Content-Security-Policy "default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://fonts.googleapis.com; font-src 'self' data: https://cdn.jsdelivr.net https://fonts.gstatic.com; img-src 'self' data: blob:; object-src 'none'; base-uri 'self'; frame-ancestors 'none'"
-    </FilesMatch>
-</IfModule>
-<FilesMatch "\.(sql|md|log)$">
+Options -Indexes -ExecCGI
+<FilesMatch "(?i)\.(php[0-9]?|phtml|phar|html?|svg|js)$">
     Require all denied
 </FilesMatch>
